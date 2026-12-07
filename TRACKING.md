@@ -37,7 +37,7 @@ These tools show **patterns, not identities**: visit counts, pages, sources, dev
 | `quote_cta_click` | Any "Get a quote" button is clicked | `link_location` |
 | `quote_form_start` | Someone first types in or picks something on the quote form | `form_name` |
 | `quote_form_error` | Someone submits with missing or invalid fields | `form_name` |
-| `generate_lead` | The quote form sends successfully | `vehicle_year`, `vehicle_make`, `vehicle_model`, `service_type` |
+| `generate_lead` | The quote form sends successfully | `location` (Raleigh/Goldsboro), `vehicle_year`, `vehicle_make`, `vehicle_model`, `service_type` |
 | `cookie_consent` | A visitor clicks OK/Accept or Decline on the banner | `consent` (granted/denied) |
 | `quote_form_demo_submit` | The form is submitted while it isn't connected yet (testing only) | same as above |
 

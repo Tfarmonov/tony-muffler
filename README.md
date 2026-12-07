@@ -13,6 +13,8 @@ A static site with three pages and no build step:
 
 ## Before going live
 - Confirm the services, hours and About-page wording with the shop (look for `<!-- ... -->` notes in the HTML).
+- Two locations: quote requests go to the shop the visitor picks. Give each shop its own inbox by setting `endpoint` in `LOCATIONS` in `contact.html`; otherwise both go to `FORM_ENDPOINT`, tagged `[Raleigh]` or `[Goldsboro]` in the subject. Link straight to one shop with `contact.html?location=goldsboro`.
+- Add the Goldsboro street address once confirmed (search the HTML for `GOLDSBORO ADDRESS`).
 - Connect the form: set `FORM_ENDPOINT` near the bottom of `contact.html` (for example, a Formspree endpoint). Until then the form runs in demo mode and sends nothing.
 - Vehicle models load from the free NHTSA vPIC API; if it can't be reached, the Model field becomes a text box.
 

@@ -98,21 +98,38 @@
 
   <section id="visit">
     <div class="wrap">
-      <h2>Visit the shop</h2>
-      <p class="sub">Call ahead, send a quote request, or just stop by.</p>
-      <div class="visit-grid">
+      <h2>Two locations</h2>
+      <p class="sub">Call ahead, send a quote request, or just stop by the shop closest to you.</p>
+      <!-- HOURS: both listings show "Closes 5 PM". Confirm full weekly hours with each shop. -->
+      <div class="locations">
         <div class="info">
+          <div class="map"><iframe title="Map to the Raleigh shop" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+            src="https://www.google.com/maps?q=3621+Junction+Blvd,+Raleigh,+NC+27603&amp;output=embed"></iframe></div>
+          <h3>Raleigh</h3>
           <dl>
             <div><dt>Address</dt><dd>3621 Junction Blvd<br>Raleigh, NC 27603</dd></div>
             <div><dt>Phone</dt><dd><a href="tel:+19197727979">(919) 772-7979</a></dd></div>
-            <!-- HOURS: only the 5 PM closing time is known. Get the full weekly hours from the shop. -->
             <div><dt>Hours</dt><dd>Closes at 5 PM · call for today's hours</dd></div>
           </dl>
-          <a class="btn btn-primary" href="https://www.google.com/maps/dir/?api=1&amp;destination=3621+Junction+Blvd,+Raleigh,+NC+27603" target="_blank" rel="noopener">Get directions</a>
+          <div class="loc-actions">
+            <a class="btn btn-primary" href="contact.html?location=raleigh">Get a quote</a>
+            <a class="btn btn-outline" href="https://www.google.com/maps/dir/?api=1&amp;destination=3621+Junction+Blvd,+Raleigh,+NC+27603" target="_blank" rel="noopener">Directions</a>
+          </div>
         </div>
-        <div class="map">
-          <iframe title="Map to Tony's Muffler and Custom Exhaust" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
-            src="https://www.google.com/maps?q=3621+Junction+Blvd,+Raleigh,+NC+27603&amp;output=embed"></iframe>
+        <div class="info">
+          <div class="map"><iframe title="Map to the Goldsboro shop" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+            src="https://www.google.com/maps?q=Tony%27s+Muffler+Goldsboro+NC&amp;output=embed"></iframe></div>
+          <h3>Goldsboro</h3>
+          <dl>
+            <!-- GOLDSBORO ADDRESS: add the street address once confirmed (also update the map and directions links). -->
+            <div><dt>Address</dt><dd>Goldsboro, NC</dd></div>
+            <div><dt>Phone</dt><dd><a href="tel:+19197342228">(919) 734-2228</a></dd></div>
+            <div><dt>Hours</dt><dd>Closes at 5 PM · call for today's hours</dd></div>
+          </dl>
+          <div class="loc-actions">
+            <a class="btn btn-primary" href="contact.html?location=goldsboro">Get a quote</a>
+            <a class="btn btn-outline" href="https://www.google.com/maps/dir/?api=1&amp;destination=Tony%27s+Muffler+Goldsboro+NC" target="_blank" rel="noopener">Directions</a>
+          </div>
         </div>
       </div>
     </div>
@@ -121,7 +138,7 @@
 
 <footer>
   <div class="wrap">
-    <span>© Tony's Muffler and Custom Exhaust · 3621 Junction Blvd, Raleigh, NC 27603</span>
+    <span>© Tony's Muffler and Custom Exhaust · Raleigh <a href="tel:+19197727979">(919) 772-7979</a> · Goldsboro <a href="tel:+19197342228">(919) 734-2228</a></span>
     <nav aria-label="Footer"><a href="about.html">About</a><a href="contact.html">Get a Quote</a><a href="tel:+19197727979">(919) 772-7979</a><a href="privacy.html">Privacy</a><button type="button" data-cookie-settings>Cookie settings</button></nav>
   </div>
 </footer>
