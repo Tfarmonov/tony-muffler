@@ -173,12 +173,14 @@ footer nav a { padding: 0 8px; color: var(--steel); }
   section { padding: 56px 0; }
   form.quote { padding: 22px; }
   .mobile-call {
-    display: flex; justify-content: center; align-items: center; gap: 10px;
-    position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 20;
-    background: var(--flame); color: var(--white); text-decoration: none;
-    font-weight: 900; font-size: 1.1rem; padding: 16px; border-radius: 12px;
-    box-shadow: 0 8px 24px rgba(0,0,0,.3);
+    display: flex; position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 20;
+    border-radius: 12px; overflow: hidden; box-shadow: 0 8px 24px rgba(0,0,0,.3);
   }
+  .mobile-call a {
+    flex: 1; text-align: center; background: var(--flame); color: var(--white); text-decoration: none;
+    font-weight: 900; font-size: 1.02rem; padding: 16px 8px;
+  }
+  .mobile-call a + a { border-left: 2px solid rgba(255,255,255,.45); }
 }
 @media (min-width: 761px) { footer { padding-bottom: 28px; } }
 @media (max-width: 480px) { .grid-4 { grid-template-columns: 1fr; gap: 0; } }
@@ -222,3 +224,14 @@ footer button[data-cookie-settings]:hover { color: var(--white); }
 .loc-card.active { border-color: var(--flame); }
 footer span a { color: inherit; }
 @media (max-width: 760px) { .locations, .loc-grid { grid-template-columns: 1fr; } }
+
+/* Header "Call us" menu (both shops) */
+.call-menu { position: relative; }
+.call-menu summary { list-style: none; cursor: pointer; }
+.call-menu summary::-webkit-details-marker { display: none; }
+.call-list { position: absolute; right: 0; top: calc(100% + 8px); background: var(--white); color: var(--ink); border-radius: var(--radius);
+  box-shadow: 0 12px 32px rgba(0,0,0,.25); padding: 8px; min-width: 290px; z-index: 30; }
+.call-list a { display: flex; justify-content: space-between; gap: 14px; padding: 12px 14px; border-radius: 8px; text-decoration: none; font-weight: 600; }
+.call-list a:hover { background: #fff4ef; }
+.call-list b { color: var(--flame-dark); white-space: nowrap; }
+@media (max-width: 760px) { .call-menu { display: none; } }

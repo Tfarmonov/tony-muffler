@@ -148,7 +148,7 @@ window.TRACKING_CONFIG = {
     if (a.hasAttribute("data-cookie-settings")) { e.preventDefault(); showBanner(true); return; }
     var href = a.getAttribute("href");
     var where = locationOf(a);
-    if (href.indexOf("tel:") === 0) window.track("phone_click", { link_location: where });
+    if (href.indexOf("tel:") === 0) window.track("phone_click", { link_location: where, location: /7342228/.test(href) ? "Goldsboro" : /7727979/.test(href) ? "Raleigh" : "" });
     else if (/google\.com\/maps/.test(href)) window.track("directions_click", { link_location: where });
     else if (/contact\.html/.test(href)) window.track("quote_cta_click", { link_location: where });
   }, true);
