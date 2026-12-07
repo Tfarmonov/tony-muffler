@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Get a Quote | Tony's Muffler and Custom Exhaust, Raleigh NC</title>
+<meta name="description" content="Request a quote for muffler repair or custom exhaust work in Raleigh, NC. Tell us your vehicle and what you need.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="index.html">Tony's <span>Muffler</span> &amp; Custom Exhaust</a>
+    <nav aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="contact.html" aria-current="page">Get a Quote</a>
+    </nav>
+    <a class="call-btn" href="tel:+19197727979">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
+      (919) 772-7979
+    </a>
+  </div>
+</header>
+
+<main>
+  <section class="hero small">
+    <div class="wrap">
+      <div class="eyebrow">Free quote</div>
+      <h1>Tell us about your ride.</h1>
+      <p class="lead">Share your vehicle and what you need done. We'll get back to you with next steps.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap form-wrap">
+      <div>
+        <form class="quote" id="quoteForm" novalidate>
+          <!-- Spam trap: real people never see or fill this. -->
+          <div class="hp" aria-hidden="true"><label>Leave blank <input type="text" name="company_website" tabindex="-1" autocomplete="off"></label></div>
+
+          <fieldset>
+            <legend><span class="num">1</span> Your vehicle</legend>
+            <div class="grid-4">
+              <div class="field">
+                <label for="year">Year <span class="req">*</span></label>
+                <select id="year" name="year" required><option value="">Year</option></select>
+                <span class="error-msg">Pick a year</span>
+              </div>
+              <div class="field">
+                <label for="make">Make <span class="req">*</span></label>
+                <select id="make" name="make" required><option value="">Make</option></select>
+                <span class="error-msg">Pick a make</span>
+              </div>
+              <div class="field" id="modelField">
+                <label for="model">Model <span class="req">*</span></label>
+                <select id="model" name="model" required disabled><option value="">Pick year &amp; make</option></select>
+                <span class="error-msg">Enter a model</span>
+              </div>
+              <div class="field">
+                <label for="trim">Trim <span class="hint">(optional)</span></label>
+                <input type="text" id="trim" name="trim" placeholder="e.g. LX, Sport, Z71" list="trimList" autocomplete="off">
+                <datalist id="trimList"></datalist>
+              </div>
+            </div>
+            <div class="field" id="otherMakeField" hidden>
+              <label for="otherMake">Which make? <span class="req">*</span></label>
+              <input type="text" id="otherMake" name="other_make" placeholder="Type the make">
+              <span class="error-msg">Enter the make</span>
+            </div>
+          </fieldset>
+
+          <!-- SERVICES: keep in sync with the services on the homepage once the shop confirms them. -->
+          <fieldset>
+            <legend><span class="num">2</span> What do you need?</legend>
+            <div class="svc-grid" id="services">
+              <div class="svc"><input type="checkbox" id="s1" name="services" value="Muffler repair / replacement"><label for="s1">Muffler repair / replacement<small>Loud, rattling or rusted out</small></label></div>
+              <div class="svc"><input type="checkbox" id="s2" name="services" value="Custom exhaust"><label for="s2">Custom exhaust<small>A new setup or a different sound</small></label></div>
+              <div class="svc"><input type="checkbox" id="s3" name="services" value="Exhaust leak / pipe repair"><label for="s3">Exhaust leak / pipe repair<small>Leaks, hangers, damaged pipes</small></label></div>
+              <div class="svc"><input type="checkbox" id="s4" name="services" value="Not sure, need a diagnosis"><label for="s4">Not sure, need a look<small>Noise, smell or a warning light</small></label></div>
+              <div class="svc"><input type="checkbox" id="s5" name="services" value="Other"><label for="s5">Something else<small>Tell us below</small></label></div>
+            </div>
+            <div class="svc-error" id="svcError">Pick at least one</div>
+            <div class="field" style="margin-top:16px">
+              <label for="details">Tell us more <span class="hint">(optional)</span></label>
+              <textarea id="details" name="details" placeholder="What's it doing? When did it start? Any sound or look you're after?"></textarea>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend><span class="num">3</span> How do we reach you?</legend>
+            <div class="grid-2">
+              <div class="field">
+                <label for="name">Name <span class="req">*</span></label>
+                <input type="text" id="name" name="name" autocomplete="name" required>
+                <span class="error-msg">Enter your name</span>
+              </div>
+              <div class="field">
+                <label for="phone">Phone <span class="req">*</span></label>
+                <input type="tel" id="phone" name="phone" autocomplete="tel" placeholder="(919) 555-0123" required>
+                <span class="error-msg">Enter a 10-digit phone number</span>
+              </div>
+              <div class="field">
+                <label for="email">Email <span class="hint">(optional)</span></label>
+                <input type="email" id="email" name="email" autocomplete="email">
+                <span class="error-msg">That email doesn't look right</span>
+              </div>
+              <div class="field">
+                <label for="date">Preferred drop-off day <span class="hint">(optional)</span></label>
+                <input type="date" id="date" name="preferred_date">
+              </div>
+            </div>
+            <div class="field">
+              <label>Best way to reach you</label>
+              <div class="radio-row">
+                <label><input type="radio" name="contact_method" value="Call" checked> Call</label>
+                <label><input type="radio" name="contact_method" value="Text"> Text</label>
+                <label><input type="radio" name="contact_method" value="Email"> Email</label>
+              </div>
+            </div>
+          </fieldset>
+
+          <div class="form-foot">
+            <button class="btn btn-primary" type="submit" id="submitBtn">Send my request</button>
+            <small>Prefer to talk? Call <a href="tel:+19197727979">(919) 772-7979</a></small>
+          </div>
+        </form>
+
+        <div class="success" id="success" role="status" aria-live="polite">
+          <h3>Got it, thanks!</h3>
+          <p id="successText">We've received your request and will be in touch soon.</p>
+          <p style="margin-top:18px"><a class="btn btn-primary" href="tel:+19197727979">Need it sooner? Call us</a></p>
+        </div>
+      </div>
+
+      <aside class="side">
+        <div class="info">
+          <dl>
+            <div><dt>Call</dt><dd><a href="tel:+19197727979">(919) 772-7979</a></dd></div>
+            <div><dt>Shop</dt><dd>3621 Junction Blvd<br>Raleigh, NC 27603</dd></div>
+            <!-- HOURS: confirm with the shop. -->
+            <div><dt>Hours</dt><dd>Closes at 5 PM · call for today's hours</dd></div>
+          </dl>
+        </div>
+        <div class="info">
+          <dl><div><dt>Google rating</dt><dd>4.7 <span class="stars">★</span> · 235 reviews</dd></div></dl>
+        </div>
+      </aside>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© Tony's Muffler and Custom Exhaust · 3621 Junction Blvd, Raleigh, NC 27603</span>
+    <nav aria-label="Footer"><a href="index.html">Home</a><a href="about.html">About</a><a href="tel:+19197727979">(919) 772-7979</a></nav>
+  </div>
+</footer>
+
+<a class="mobile-call" href="tel:+19197727979">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
+  Tap to call (919) 772-7979
+</a>
+
+<script>
+/* =========================================================
+   SETUP: where form submissions go.
+   Create a free form at a service like Formspree (formspree.io)
+   and paste its endpoint here, e.g. "https://formspree.io/f/abcdwxyz".
+   While this is empty the form runs in demo mode: it validates and
+   shows a confirmation, but nothing is sent anywhere.
+   ========================================================= */
+const FORM_ENDPOINT = "";
+
+/* Models come live from the free US government vehicle database (NHTSA vPIC).
+   If it can't be reached, the Model field becomes a text box. */
+const VPIC = "https://vpic.nhtsa.dot.gov/api/vehicles/GetModelsForMakeYear/make/";
+
+const MAKES = ["Acura","Audi","BMW","Buick","Cadillac","Chevrolet","Chrysler","Dodge","Ford","GMC",
+  "Honda","Hyundai","Infiniti","Jaguar","Jeep","Kia","Land Rover","Lexus","Lincoln","Mazda",
+  "Mercedes-Benz","Mini","Mitsubishi","Nissan","Pontiac","Porsche","Ram","Saturn","Scion",
+  "Subaru","Tesla","Toyota","Volkswagen","Volvo"];
+
+/* Trim names vary by model, so these are only typing suggestions. Any text is accepted. */
+const COMMON_TRIMS = ["Base","S","SE","SEL","LE","XLE","LX","EX","EX-L","Sport","Touring","Limited",
+  "Platinum","SR","SV","SL","LT","LTZ","LS","RS","SS","Z71","XL","XLT","Lariat","King Ranch",
+  "Big Horn","Laramie","Rebel","TRD Off-Road","TRD Pro","GT","Premium","Denali","SLE","SLT","AT4"];
+
+const $ = (id) => document.getElementById(id);
+const yearSel = $("year"), makeSel = $("make"), trimList = $("trimList");
+let modelEl = $("model");
+
+const nextYear = new Date().getFullYear() + 1;
+for (let y = nextYear; y >= 1975; y--) yearSel.add(new Option(y, y));
+MAKES.forEach(m => makeSel.add(new Option(m, m)));
+makeSel.add(new Option("Other / not listed", "__other"));
+COMMON_TRIMS.forEach(t => { const o = document.createElement("option"); o.value = t; trimList.appendChild(o); });
+
+const cache = {};
+
+function swapModel(toText, placeholder) {
+  const isText = modelEl.tagName === "INPUT";
+  if (toText === isText) return;
+  const el = toText ? document.createElement("input") : document.createElement("select");
+  el.id = "model"; el.name = "model"; el.required = true;
+  if (toText) { el.type = "text"; el.placeholder = placeholder || "Type your model"; el.autocomplete = "off"; }
+  el.addEventListener("input", () => el.closest(".field").classList.remove("invalid"));
+  modelEl.replaceWith(el);
+  modelEl = el;
+}
+
+async function loadModels() {
+  const year = yearSel.value, make = makeSel.value;
+  $("otherMakeField").hidden = make !== "__other";
+  if (make === "__other") { swapModel(true, "Type your model"); return; }
+  swapModel(false);
+  modelEl.innerHTML = "";
+  if (!year || !make) { modelEl.add(new Option("Pick year & make", "")); modelEl.disabled = true; return; }
+  modelEl.disabled = true;
+  modelEl.add(new Option("Loading models…", ""));
+  const key = make + "|" + year;
+  try {
+    if (!cache[key]) {
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 8000);
+      const r = await fetch(VPIC + encodeURIComponent(make) + "/modelyear/" + year + "?format=json", { signal: ctrl.signal });
+      clearTimeout(timer);
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      const data = await r.json();
+      cache[key] = [...new Set((data.Results || []).map(x => x.Model_Name).filter(Boolean))].sort((a, b) => a.localeCompare(b));
+    }
+    // Ignore stale responses if the user changed year/make while loading.
+    if (yearSel.value !== year || makeSel.value !== make) return;
+    const models = cache[key];
+    if (!models.length) { swapModel(true, "Type your model"); return; }
+    modelEl.innerHTML = "";
+    modelEl.add(new Option("Select model", ""));
+    models.forEach(m => modelEl.add(new Option(m, m)));
+    modelEl.add(new Option("Not listed (add it in details)", "Not listed"));
+    modelEl.disabled = false;
+  } catch (e) {
+    if (yearSel.value !== year || makeSel.value !== make) return;
+    swapModel(true, "Type your model");
+  }
+}
+yearSel.addEventListener("change", loadModels);
+makeSel.addEventListener("change", loadModels);
+
+function setInvalid(el, bad) { el.closest(".field").classList.toggle("invalid", bad); return !bad; }
+
+function validate() {
+  let ok = true;
+  ok = setInvalid(yearSel, !yearSel.value) && ok;
+  ok = setInvalid(makeSel, !makeSel.value) && ok;
+  if (makeSel.value === "__other") ok = setInvalid($("otherMake"), !$("otherMake").value.trim()) && ok;
+  ok = setInvalid(modelEl, !modelEl.value.trim()) && ok;
+  ok = setInvalid($("name"), !$("name").value.trim()) && ok;
+  ok = setInvalid($("phone"), $("phone").value.replace(/\D/g, "").replace(/^1(?=\d{10}$)/, "").length !== 10) && ok;
+  const em = $("email").value.trim();
+  ok = setInvalid($("email"), em !== "" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) && ok;
+  const anySvc = document.querySelectorAll('input[name="services"]:checked').length > 0;
+  $("svcError").classList.toggle("show", !anySvc);
+  return ok && anySvc;
+}
+
+document.querySelectorAll("#quoteForm input, #quoteForm select").forEach(el =>
+  el.addEventListener("input", () => { const f = el.closest(".field"); if (f) f.classList.remove("invalid"); }));
+$("services").addEventListener("change", () => $("svcError").classList.remove("show"));
+
+$("quoteForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  if (!validate()) {
+    const first = document.querySelector(".field.invalid input, .field.invalid select") || $("services");
+    first.scrollIntoView({ behavior: "smooth", block: "center" });
+    return;
+  }
+  const fd = new FormData(e.target);
+  if (fd.get("company_website")) return; // bot
+  const payload = {
+    name: fd.get("name"), phone: fd.get("phone"), email: fd.get("email") || "",
+    contact_method: fd.get("contact_method"),
+    year: fd.get("year"),
+    make: fd.get("make") === "__other" ? fd.get("other_make") : fd.get("make"),
+    model: modelEl.value, trim: fd.get("trim") || "",
+    services: fd.getAll("services").join(", "),
+    details: fd.get("details") || "", preferred_date: fd.get("preferred_date") || ""
+  };
+  payload._subject = `Quote request: ${payload.year} ${payload.make} ${payload.model} (${payload.services})`;
+
+  const btn = $("submitBtn");
+  btn.disabled = true; btn.textContent = "Sending…";
+  try {
+    if (FORM_ENDPOINT) {
+      const r = await fetch(FORM_ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(payload) });
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      $("successText").textContent = `Thanks, ${payload.name.split(" ")[0]}. We got your request for your ${payload.year} ${payload.make} ${payload.model} and will reach out by ${payload.contact_method.toLowerCase()} soon.`;
+    } else {
+      console.log("Demo mode: form not connected. Would send:", payload);
+      $("successText").textContent = "Demo mode: this form isn't connected yet, so nothing was sent. Please call (919) 772-7979.";
+    }
+    e.target.style.display = "none";
+    $("success").classList.add("show");
+    $("success").scrollIntoView({ behavior: "smooth", block: "center" });
+  } catch (err) {
+    btn.disabled = false; btn.textContent = "Send my request";
+    alert("Sorry, that didn't go through. Please call us at (919) 772-7979.");
+  }
+});
+</script>
+</body>
+</html>
