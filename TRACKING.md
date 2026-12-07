@@ -1,6 +1,32 @@
-# Tracking and WordPress: quick setup
+# Tracking, ads, cookies and WordPress: quick setup
 
-Everything is already wired. Tracking stays **off** until you paste an ID into `tracking.js`.
+Everything is already wired. Each tool stays **off** until you paste its ID into `tracking.js`, the only file to edit.
+
+| Slot in `tracking.js` | Tool | What it gives you | Where to get the ID |
+|---|---|---|---|
+| `GTM_ID` | Google Tag Manager | One hub to add or change any tag without editing the site | tagmanager.google.com → container ID `GTM-…` |
+| `GA4_ID` | Google Analytics 4 | Visits, pages, sources, conversions (use only if not using GTM) | analytics.google.com → Admin → Data streams → `G-…` |
+| `CLARITY_ID` | Microsoft Clarity (free) | Session recordings and heatmaps | clarity.microsoft.com → project → Settings → Project ID |
+| `META_PIXEL_ID` | Meta Pixel | Facebook/Instagram ad conversions and retargeting | Meta Events Manager → Data sources → Pixel ID (numbers) |
+| `GOOGLE_ADS_ID` | Google Ads tag | Ad conversions and remarketing | Google Ads → Goals → Conversions → tag setup → `AW-…` |
+| `ADS_LEAD_LABEL` / `ADS_CALL_LABEL` | Google Ads conversion labels | Count quote requests and phone taps as conversions | Same place: the part after the `/` in `AW-…/label` |
+| `CONSENT_MODE` | Cookie banner | `"notice"` (default), `"opt-in"` or `"off"` | — |
+
+**Don't add the same tool both in `tracking.js` and inside GTM**, or it counts twice. Pick one place per tool. If you're using GTM, the simplest split is GA4 inside GTM, and Clarity, Meta and Ads either here or in GTM.
+
+## Cookies and consent
+
+- The banner only appears once at least one tool is turned on.
+- **`notice`** (default, typical for US small businesses): tracking runs, and the banner tells visitors they can decline. Declining stops Clarity, Meta and Google Ads, and switches Google Consent Mode to denied.
+- **`opt-in`**: nothing that sets cookies runs until the visitor clicks Accept. Use this if you ever target visitors in the EU/UK, or if the shop prefers it.
+- **`off`**: no banner.
+- The choice is remembered in the visitor's browser. Every page's footer has a **Cookie settings** link to change it.
+- **Google Consent Mode v2** is built in, so GTM, GA4 and Google Ads follow the visitor's choice automatically.
+- `privacy.html` is a plain-language template, not legal advice. Fill in the date and have the shop review it before launch. ⚠️
+
+## What visitors' data you'll actually see
+
+These tools show **patterns, not identities**: visit counts, pages, sources, devices, city-level location, recordings of clicks and scrolls (Clarity), and which visits led to calls or quote requests. Names and phone numbers only come from people who submit the form or call.
 
 ## What the site already tracks
 
@@ -12,11 +38,20 @@ Everything is already wired. Tracking stays **off** until you paste an ID into `
 | `quote_form_start` | Someone first types in or picks something on the quote form | `form_name` |
 | `quote_form_error` | Someone submits with missing or invalid fields | `form_name` |
 | `generate_lead` | The quote form sends successfully | `vehicle_year`, `vehicle_make`, `vehicle_model`, `service_type` |
+| `cookie_consent` | A visitor clicks OK/Accept or Decline on the banner | `consent` (granted/denied) |
 | `quote_form_demo_submit` | The form is submitted while it isn't connected yet (testing only) | same as above |
 
 No names, phone numbers or emails are ever sent to analytics. Google Analytics doesn't allow personal info.
 
 `generate_lead` only fires once `FORM_ENDPOINT` in `contact.html` is set, so test submissions never count as leads.
+
+## Events sent to ad platforms automatically
+
+| Site event | Meta Pixel | Google Ads |
+|---|---|---|
+| Page load | `PageView` | page view (remarketing) |
+| `phone_click` | `Contact` | conversion with `ADS_CALL_LABEL` |
+| `generate_lead` | `Lead` | conversion with `ADS_LEAD_LABEL` |
 
 ## Option A: Google Tag Manager (recommended)
 

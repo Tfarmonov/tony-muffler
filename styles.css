@@ -182,3 +182,24 @@ footer nav a { padding: 0 8px; color: var(--steel); }
 }
 @media (min-width: 761px) { footer { padding-bottom: 28px; } }
 @media (max-width: 480px) { .grid-4 { grid-template-columns: 1fr; gap: 0; } }
+
+/* Cookie banner */
+.cookie-banner {
+  position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 50; max-width: 720px; margin-inline: auto;
+  background: var(--ink); color: var(--white); border-radius: 12px; padding: 18px 20px;
+  box-shadow: 0 12px 32px rgba(0,0,0,.35); display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px;
+  border-top: 3px solid var(--flame);
+}
+.cookie-banner p { flex: 1 1 320px; font-size: .95rem; color: #d6d8dc; }
+.cookie-banner a { color: var(--white); }
+.cookie-actions { display: flex; gap: 10px; }
+.cookie-actions .btn { padding: 10px 18px; font-size: .95rem; }
+@media (max-width: 760px) { .cookie-banner { bottom: 84px; } }
+footer button[data-cookie-settings] { background: none; border: 0; color: var(--steel); font: inherit; font-weight: 700; cursor: pointer; padding: 0 8px; }
+footer button[data-cookie-settings]:hover { color: var(--white); }
+
+/* Policy page */
+.policy { max-width: 760px; }
+.policy h2 { font-size: 1.35rem; margin: 34px 0 10px; }
+.policy p, .policy li { color: #33373d; margin-bottom: 12px; }
+.policy ul { padding-left: 22px; margin-bottom: 12px; }

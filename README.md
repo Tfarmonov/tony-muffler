@@ -4,10 +4,11 @@ A static site with three pages and no build step:
 
 - `index.html`: home (services, review, map)
 - `about.html`: about the shop
+- `privacy.html`: privacy policy template (review before launch)
 - `contact.html`: quote request form (year, make, model, trim, service type)
 - `styles.css`: shared styles
 - `vehicles.js`: makes (with US model-year ranges), backup model lists and trims for the quote form
-- `tracking.js`: Google Tag Manager / GA4 setup (off until you add an ID)
+- `tracking.js`: GTM, GA4, Microsoft Clarity, Meta Pixel, Google Ads and the cookie banner (each off until you add an ID)
 - `TRACKING.md`: tracking setup steps and how to move the site to WordPress
 
 ## Before going live
@@ -16,7 +17,7 @@ A static site with three pages and no build step:
 - Vehicle models load from the free NHTSA vPIC API; if it can't be reached, the Model field becomes a text box.
 
 ## Tracking
-Paste a GTM or GA4 ID into `tracking.js`. Full steps are in `TRACKING.md`.
+Paste IDs into `tracking.js`. Full steps are in `TRACKING.md`.
 
 ## Hosting
 Any static host works (GitHub Pages, Netlify, Cloudflare Pages). Upload the files as they are.
