@@ -6,6 +6,7 @@ A static site with three pages and no build step:
 - `about.html`: about the shop
 - `contact.html`: quote request form (year, make, model, trim, service type)
 - `styles.css`: shared styles
+- `vehicles.js`: makes (with US model-year ranges), backup model lists and trims for the quote form
 - `tracking.js`: Google Tag Manager / GA4 setup (off until you add an ID)
 - `TRACKING.md`: tracking setup steps and how to move the site to WordPress
 

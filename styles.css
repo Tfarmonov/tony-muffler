@@ -181,3 +181,4 @@ footer nav a { padding: 0 8px; color: var(--steel); }
   }
 }
 @media (min-width: 761px) { footer { padding-bottom: 28px; } }
+@media (max-width: 480px) { .grid-4 { grid-template-columns: 1fr; gap: 0; } }

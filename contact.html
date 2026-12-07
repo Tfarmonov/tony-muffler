@@ -54,24 +54,34 @@
               </div>
               <div class="field">
                 <label for="make">Make <span class="req">*</span></label>
-                <select id="make" name="make" required><option value="">Make</option></select>
+                <select id="make" name="make" required disabled><option value="">Pick a year first</option></select>
                 <span class="error-msg">Pick a make</span>
               </div>
               <div class="field" id="modelField">
                 <label for="model">Model <span class="req">*</span></label>
-                <select id="model" name="model" required disabled><option value="">Pick year &amp; make</option></select>
+                <select id="model" name="model" required disabled><option value="">Pick a make first</option></select>
                 <span class="error-msg">Enter a model</span>
               </div>
               <div class="field">
                 <label for="trim">Trim <span class="hint">(optional)</span></label>
-                <input type="text" id="trim" name="trim" placeholder="e.g. LX, Sport, Z71" list="trimList" autocomplete="off">
-                <datalist id="trimList"></datalist>
+                <select id="trim" name="trim" disabled><option value="">Pick a model first</option></select>
               </div>
             </div>
-            <div class="field" id="otherMakeField" hidden>
-              <label for="otherMake">Which make? <span class="req">*</span></label>
-              <input type="text" id="otherMake" name="other_make" placeholder="Type the make">
-              <span class="error-msg">Enter the make</span>
+            <div class="grid-2">
+              <div class="field" id="otherMakeField" hidden>
+                <label for="otherMake">Which make? <span class="req">*</span></label>
+                <input type="text" id="otherMake" name="other_make" placeholder="Type the make">
+                <span class="error-msg">Enter the make</span>
+              </div>
+              <div class="field" id="modelOtherField" hidden>
+                <label for="modelOther">Which model? <span class="req">*</span></label>
+                <input type="text" id="modelOther" name="model_other" placeholder="Type the model">
+                <span class="error-msg">Enter the model</span>
+              </div>
+              <div class="field" id="trimOtherField" hidden>
+                <label for="trimOther">Which trim? <span class="hint">(optional)</span></label>
+                <input type="text" id="trimOther" name="trim_other" placeholder="Type the trim">
+              </div>
             </div>
           </fieldset>
 
@@ -167,6 +177,7 @@
   Tap to call (919) 772-7979
 </a>
 
+<script src="vehicles.js"></script>
 <script>
 /* =========================================================
    SETUP: where form submissions go.
@@ -177,53 +188,60 @@
    ========================================================= */
 const FORM_ENDPOINT = "";
 
-/* Models come live from the free US government vehicle database (NHTSA vPIC).
-   If it can't be reached, the Model field becomes a text box. */
+/* Linked vehicle selectors: Year → Make → Model → Trim.
+   Makes and trims come from vehicles.js. Models come live from the free US government
+   vehicle database (NHTSA vPIC) for that exact make and year; if it can't be reached,
+   the backup model list in vehicles.js is used. */
 const VPIC = "https://vpic.nhtsa.dot.gov/api/vehicles/GetModelsForMakeYear/make/";
-
-const MAKES = ["Acura","Audi","BMW","Buick","Cadillac","Chevrolet","Chrysler","Dodge","Ford","GMC",
-  "Honda","Hyundai","Infiniti","Jaguar","Jeep","Kia","Land Rover","Lexus","Lincoln","Mazda",
-  "Mercedes-Benz","Mini","Mitsubishi","Nissan","Pontiac","Porsche","Ram","Saturn","Scion",
-  "Subaru","Tesla","Toyota","Volkswagen","Volvo"];
-
-/* Trim names vary by model, so these are only typing suggestions. Any text is accepted. */
-const COMMON_TRIMS = ["Base","S","SE","SEL","LE","XLE","LX","EX","EX-L","Sport","Touring","Limited",
-  "Platinum","SR","SV","SL","LT","LTZ","LS","RS","SS","Z71","XL","XLT","Lariat","King Ranch",
-  "Big Horn","Laramie","Rebel","TRD Off-Road","TRD Pro","GT","Premium","Denali","SLE","SLT","AT4"];
+const V = window.VEHICLES || { makes: [], modelTrims: {} };
+const OTHER = "__other";
 
 const $ = (id) => document.getElementById(id);
-const yearSel = $("year"), makeSel = $("make"), trimList = $("trimList");
-let modelEl = $("model");
+const yearSel = $("year"), makeSel = $("make"), modelSel = $("model"), trimSel = $("trim");
+const norm = (t) => String(t).toLowerCase().replace(/[^a-z0-9]/g, "");
+const makeInfo = (name) => V.makes.find(m => m.name === name);
 
 const nextYear = new Date().getFullYear() + 1;
 for (let y = nextYear; y >= 1975; y--) yearSel.add(new Option(y, y));
-MAKES.forEach(m => makeSel.add(new Option(m, m)));
-makeSel.add(new Option("Other / not listed", "__other"));
-COMMON_TRIMS.forEach(t => { const o = document.createElement("option"); o.value = t; trimList.appendChild(o); });
 
-const cache = {};
-
-function swapModel(toText, placeholder) {
-  const isText = modelEl.tagName === "INPUT";
-  if (toText === isText) return;
-  const el = toText ? document.createElement("input") : document.createElement("select");
-  el.id = "model"; el.name = "model"; el.required = true;
-  if (toText) { el.type = "text"; el.placeholder = placeholder || "Type your model"; el.autocomplete = "off"; }
-  el.addEventListener("input", () => el.closest(".field").classList.remove("invalid"));
-  modelEl.replaceWith(el);
-  modelEl = el;
+function fillSelect(sel, placeholder, values, extras) {
+  const keep = sel.value;
+  sel.innerHTML = "";
+  sel.add(new Option(placeholder, ""));
+  values.forEach(v => sel.add(new Option(v, v)));
+  (extras || []).forEach(([label, val]) => sel.add(new Option(label, val)));
+  if ([...sel.options].some(o => o.value === keep)) sel.value = keep;
+  sel.disabled = false;
+}
+function lock(sel, msg) { sel.innerHTML = ""; sel.add(new Option(msg, "")); sel.disabled = true; }
+function showOther(fieldId, show) {
+  const f = $(fieldId); f.hidden = !show;
+  if (!show) { f.querySelector("input").value = ""; f.classList.remove("invalid"); }
 }
 
-async function loadModels() {
+/* Year → Make: only brands sold in the US that model year. */
+function onYear() {
+  const y = +yearSel.value;
+  if (!y) { lock(makeSel, "Pick a year first"); onMake(); return; }
+  const makes = V.makes.filter(m => y >= m.from && (m.to == null || y <= m.to)).map(m => m.name);
+  fillSelect(makeSel, "Select make", makes, [["Other / not listed", OTHER]]);
+  onMake();
+}
+
+/* Make → Model: only that brand's models for that year. */
+const cache = {};
+async function onMake() {
   const year = yearSel.value, make = makeSel.value;
-  $("otherMakeField").hidden = make !== "__other";
-  if (make === "__other") { swapModel(true, "Type your model"); return; }
-  swapModel(false);
-  modelEl.innerHTML = "";
-  if (!year || !make) { modelEl.add(new Option("Pick year & make", "")); modelEl.disabled = true; return; }
-  modelEl.disabled = true;
-  modelEl.add(new Option("Loading models…", ""));
+  showOther("otherMakeField", make === OTHER);
+  if (!year || !make) { lock(modelSel, "Pick a make first"); showOther("modelOtherField", false); onModel(); return; }
+  if (make === OTHER) {
+    lock(modelSel, "Type it below");
+    showOther("modelOtherField", true); onModel(); return;
+  }
+  lock(modelSel, "Loading models…");
+  showOther("modelOtherField", false); onModel();
   const key = make + "|" + year;
+  let models;
   try {
     if (!cache[key]) {
       const ctrl = new AbortController();
@@ -234,22 +252,50 @@ async function loadModels() {
       const data = await r.json();
       cache[key] = [...new Set((data.Results || []).map(x => x.Model_Name).filter(Boolean))].sort((a, b) => a.localeCompare(b));
     }
-    // Ignore stale responses if the user changed year/make while loading.
-    if (yearSel.value !== year || makeSel.value !== make) return;
-    const models = cache[key];
-    if (!models.length) { swapModel(true, "Type your model"); return; }
-    modelEl.innerHTML = "";
-    modelEl.add(new Option("Select model", ""));
-    models.forEach(m => modelEl.add(new Option(m, m)));
-    modelEl.add(new Option("Not listed (add it in details)", "Not listed"));
-    modelEl.disabled = false;
-  } catch (e) {
-    if (yearSel.value !== year || makeSel.value !== make) return;
-    swapModel(true, "Type your model");
-  }
+    models = cache[key];
+  } catch (e) { models = []; }
+  if (yearSel.value !== year || makeSel.value !== make) return; // user changed it while loading
+  if (!models.length) models = (makeInfo(make) || {}).models || [];
+  fillSelect(modelSel, "Select model", models, [["Other / not listed", OTHER]]);
+  onModel();
 }
-yearSel.addEventListener("change", loadModels);
-makeSel.addEventListener("change", loadModels);
+
+/* Model → Trim: trims for that model, else the brand's common trims. */
+function trimsFor(make, model) {
+  const m = norm(model), mk = norm(make);
+  let best = null, bestLen = 0;
+  for (const key in V.modelTrims) {
+    const [km, kmodel] = key.split("|");
+    if (km === mk && m.startsWith(kmodel) && kmodel.length > bestLen) { best = V.modelTrims[key]; bestLen = kmodel.length; }
+  }
+  return best ? { list: best, exact: true } : { list: (makeInfo(make) || {}).trims || [], exact: false };
+}
+function onModel() {
+  const make = makeSel.value, model = modelSel.value;
+  showOther("modelOtherField", make === OTHER || model === OTHER);
+  const ready = make && (make === OTHER || (model && !modelSel.disabled));
+  if (!ready) { lock(trimSel, "Pick a model first"); showOther("trimOtherField", false); return; }
+  const t = (make === OTHER || model === OTHER) ? { list: [], exact: false } : trimsFor(make, model);
+  fillSelect(trimSel, t.list.length ? "Select trim" : "Trim (optional)", [],
+    [["Not sure", "Not sure"], ["Other (type it)", OTHER]]);
+  if (t.list.length) {
+    // Exact list for this model, or the brand's common trims (labeled so it isn't mistaken for an exact list).
+    const g = document.createElement("optgroup");
+    g.label = t.exact ? model + " trims" : "Common " + make + " trims";
+    t.list.forEach(v => g.appendChild(new Option(v, v)));
+    trimSel.insertBefore(g, trimSel.options[1]);
+  }
+  onTrim();
+}
+function onTrim() { showOther("trimOtherField", trimSel.value === OTHER); }
+
+yearSel.addEventListener("change", onYear);
+makeSel.addEventListener("change", onMake);
+modelSel.addEventListener("change", onModel);
+trimSel.addEventListener("change", onTrim);
+
+const vehicleModel = () => modelSel.value === OTHER || makeSel.value === OTHER ? $("modelOther").value.trim() : modelSel.value;
+const vehicleTrim = () => trimSel.value === OTHER ? $("trimOther").value.trim() : trimSel.value;
 
 function setInvalid(el, bad) { el.closest(".field").classList.toggle("invalid", bad); return !bad; }
 
@@ -257,8 +303,9 @@ function validate() {
   let ok = true;
   ok = setInvalid(yearSel, !yearSel.value) && ok;
   ok = setInvalid(makeSel, !makeSel.value) && ok;
-  if (makeSel.value === "__other") ok = setInvalid($("otherMake"), !$("otherMake").value.trim()) && ok;
-  ok = setInvalid(modelEl, !modelEl.value.trim()) && ok;
+  if (makeSel.value === OTHER) ok = setInvalid($("otherMake"), !$("otherMake").value.trim()) && ok;
+  if (makeSel.value === OTHER || modelSel.value === OTHER) ok = setInvalid($("modelOther"), !$("modelOther").value.trim()) && ok;
+  else ok = setInvalid(modelSel, !modelSel.value) && ok;
   ok = setInvalid($("name"), !$("name").value.trim()) && ok;
   ok = setInvalid($("phone"), $("phone").value.replace(/\D/g, "").replace(/^1(?=\d{10}$)/, "").length !== 10) && ok;
   const em = $("email").value.trim();
@@ -297,8 +344,8 @@ $("quoteForm").addEventListener("submit", async (e) => {
     name: fd.get("name"), phone: fd.get("phone"), email: fd.get("email") || "",
     contact_method: fd.get("contact_method"),
     year: fd.get("year"),
-    make: fd.get("make") === "__other" ? fd.get("other_make") : fd.get("make"),
-    model: modelEl.value, trim: fd.get("trim") || "",
+    make: fd.get("make") === OTHER ? fd.get("other_make") : fd.get("make"),
+    model: vehicleModel(), trim: vehicleTrim(),
     services: fd.getAll("services").join(", "),
     details: fd.get("details") || "", preferred_date: fd.get("preferred_date") || ""
   };
