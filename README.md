@@ -6,11 +6,16 @@ A static site with three pages and no build step:
 - `about.html`: about the shop
 - `contact.html`: quote request form (year, make, model, trim, service type)
 - `styles.css`: shared styles
+- `tracking.js`: Google Tag Manager / GA4 setup (off until you add an ID)
+- `TRACKING.md`: tracking setup steps and how to move the site to WordPress
 
 ## Before going live
 - Confirm the services, hours and About-page wording with the shop (look for `<!-- ... -->` notes in the HTML).
 - Connect the form: set `FORM_ENDPOINT` near the bottom of `contact.html` (for example, a Formspree endpoint). Until then the form runs in demo mode and sends nothing.
 - Vehicle models load from the free NHTSA vPIC API; if it can't be reached, the Model field becomes a text box.
+
+## Tracking
+Paste a GTM or GA4 ID into `tracking.js`. Full steps are in `TRACKING.md`.
 
 ## Hosting
 Any static host works (GitHub Pages, Netlify, Cloudflare Pages). Upload the files as they are.
